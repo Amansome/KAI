@@ -40,13 +40,11 @@ struct ClaudeConfig {
     let apiKey: String
     let model: String
     let maxTokens: Int
-    let temperature: Float
 
     static let `default` = ClaudeConfig(
         apiKey: "YOUR_ANTHROPIC_API_KEY_HERE", // Set via environment or config — never hardcode
-        model: "claude-3-5-haiku-20241022",
-        maxTokens: 1024,
-        temperature: 0.7
+        model: "claude-opus-5-6",
+        maxTokens: 16000 // Includes the model's thinking tokens
     )
 }
 
@@ -102,7 +100,6 @@ class ClaudeClient: ObservableObject {
         var requestBody: [String: Any] = [
             "model": config.model,
             "max_tokens": config.maxTokens,
-            "temperature": config.temperature,
             "messages": [
                 [
                     "role": "user",
@@ -141,8 +138,8 @@ class ClaudeClient: ObservableObject {
                 // Success - parse response
                 if let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
                    let content = json["content"] as? [[String: Any]],
-                   let firstContent = content.first,
-                   let text = firstContent["text"] as? String {
+                   let textBlock = content.first(where: { $0["type"] as? String == "text" }),
+                   let text = textBlock["text"] as? String {
 
                     let cleaned = text.trimmingCharacters(in: .whitespacesAndNewlines)
                     print("✅ Claude response: \(cleaned.prefix(100))...")

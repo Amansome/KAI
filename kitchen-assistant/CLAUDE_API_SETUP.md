@@ -26,7 +26,7 @@ Your API key is already configured in the app. **No setup needed** - just build 
 
 ✅ **Intelligent Responses** - Claude understands context and nuance
 ✅ **Fast** - Typically 1-2 second responses
-✅ **High Quality** - Claude 3.5 Sonnet (latest model)
+✅ **High Quality** - Claude Opus 5.6
 ✅ **No Local Setup** - Works instantly, no downloads
 ✅ **Internet Required** - Needs WiFi connection
 
@@ -47,9 +47,8 @@ Your API key is already configured in the app. **No setup needed** - just build 
 ## Configuration
 
 The app is configured with:
-- **Model:** Claude 3.5 Sonnet (claude-3-5-sonnet-20241022)
-- **Max Tokens:** 1024 (medium-length responses)
-- **Temperature:** 0.7 (balanced creativity)
+- **Model:** Claude Opus 5.6 (claude-opus-5-6)
+- **Max Tokens:** 16000 (upper limit, includes the model's thinking)
 
 ### To Change Settings
 
@@ -58,9 +57,8 @@ Edit [ClaudeClient.swift](kitchen-assistant/ios-app/KAI/Managers/ClaudeClient.sw
 ```swift
 static let `default` = ClaudeConfig(
     apiKey: "your-api-key-here",
-    model: "claude-3-5-sonnet-20241022",  // Model version
-    maxTokens: 1024,                       // Response length
-    temperature: 0.7                       // 0.0-1.0 creativity
+    model: "claude-opus-5-6",  // Model version
+    maxTokens: 16000           // Upper limit, includes thinking
 )
 ```
 
@@ -178,7 +176,7 @@ Intelligent Response
 // In Xcode console or via test button
 let (success, message) = await claudeClient.testConnection()
 print(message)
-// ✅ Connected to Claude API. Model: claude-3-5-sonnet-20241022
+// ✅ Connected to Claude API. Model: claude-opus-5-6
 ```
 
 ### Test Queries
@@ -237,7 +235,7 @@ Try these to verify it's working:
     -H "x-api-key: YOUR_KEY" \
     -H "anthropic-version: 2023-06-01" \
     -H "content-type: application/json" \
-    -d '{"model":"claude-3-5-sonnet-20241022","max_tokens":1024,"messages":[{"role":"user","content":"Hello"}]}'
+    -d '{"model":"claude-opus-5-6","max_tokens":1024,"messages":[{"role":"user","content":"Hello"}]}'
   ```
 
 ---
